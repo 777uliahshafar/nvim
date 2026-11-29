@@ -113,3 +113,5 @@ opt.fillchars = {
   foldclose = "",
 }
 opt.mouse = "a" --helps cluade scrolling the respon with mousewheel
+
+opt.formatoptions:append "o" -- Auto-insert list marker after 'o' or 'O' in Normal mode

@@ -51,8 +51,10 @@ function utils.merge_next_tab_vsplit()
     local next_win = vim.api.nvim_tabpage_get_win(next_tab)
     local next_buf = vim.api.nvim_win_get_buf(next_win)
 
+    local orig_win = vim.api.nvim_get_current_win()
     vim.cmd "vsplit"
     vim.api.nvim_win_set_buf(0, next_buf)
+    vim.api.nvim_set_current_win(orig_win)
   else
     vim.notify("Tidak ada tab di sebelah kanan.", vim.log.levels.WARN)
   end
