@@ -17,22 +17,6 @@ function utils.map(mode, lhs, rhs, opts)
   vim.api.nvim_set_keymap(mode, lhs, rhs, options)
 end
 
--- utils untuk menutup tab dan buffer lain
-function utils.close_other_tabs_and_buffers()
-  vim.cmd "tabonly!"
-
-  local visible = {}
-  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-    visible[vim.api.nvim_win_get_buf(win)] = true
-  end
-
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if not visible[buf] then
-      pcall(vim.api.nvim_buf_delete, buf, { force = true })
-    end
-  end
-end
-
 -- utils untuk membuka tab sebelah kanan (atau kiri jika di tab terakhir) menjadi vertical split
 function utils.merge_adjacent_tab_vsplit()
   local current_tab = vim.api.nvim_get_current_tabpage()
@@ -79,17 +63,23 @@ vim.api.nvim_create_user_command("Vt", utils.merge_adjacent_tab_vsplit, {
   desc = "Buka tab sebelah kiri/kanan sebagai vertical split sesuai posisinya",
 })
 
--- utils untuk menutup buffer No Name / tanpa file selain buffer aktif
-function utils.close_unnamed_buffers()
+function utils.clean_workspace()
+  vim.cmd "tabonly!"
+
   local current_buf = vim.api.nvim_get_current_buf()
+  local visible = {}
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    visible[vim.api.nvim_win_get_buf(win)] = true
+  end
 
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if buf ~= current_buf and vim.api.nvim_buf_is_valid(buf) then
-      local name = vim.api.nvim_buf_get_name(buf)
-      local buftype = vim.bo[buf].buftype
+    if vim.api.nvim_buf_is_valid(buf) then
+      local is_other_unnamed = (buf ~= current_buf)
+        and (vim.api.nvim_buf_get_name(buf) == "")
+        and (vim.bo[buf].buftype == "")
 
-      -- Cek jika nama buffer kosong ([No Name]) dan merupakan buffer normal (bukan terminal/plugin sidebar)
-      if name == "" and buftype == "" then
+      -- Hapus jika tersembunyi di luar tab aktif, atau berupa [No Name] di split lain
+      if not visible[buf] or is_other_unnamed then
         pcall(vim.api.nvim_buf_delete, buf, { force = true })
       end
     end

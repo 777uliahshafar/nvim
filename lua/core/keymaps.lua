@@ -104,7 +104,7 @@ wk.add {
   {
     "<leader>wq",
     function()
-      require("core.utils").close_unnamed_buffers()
+      require("core.utils").clean_workspace()
     end,
     desc = "Close Unnamed Buffers",
   },
