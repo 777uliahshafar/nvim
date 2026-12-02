@@ -74,8 +74,8 @@ wk.add {
   -- { "<leader>d", group = "ChatGPT" },
   { "<localleader>c", group = "Colorscheme" },
   -- { "<leader>ff", "<cmd>Telescope oldfiles<cr>", desc = "Old files" },
-  { "<localleader>f", "<cmd>Telescope live_grep<cr>", desc = "Live_grep" },
-  { "<leader>b", "<cmd>Telescope buffers<cr>", desc = "buffers" },
+  { "<localleader>f", "<cmd>Telescope live_grep<cr>", noremap = true, desc = "Live_grep" },
+  { "<leader>b", "<cmd>Telescope buffers<cr>", noremap = true, desc = "buffers" },
   { "<leader>w", group = "Windows" },
   {
     "<leader>wm",
@@ -92,13 +92,7 @@ wk.add {
     desc = "Toggle Maximize Split",
   },
   { "<leader>wt", "<cmd>TroubleToggle<cr>", desc = "Toggle Diagnostics" },
-  {
-    "<leader>we",
-    function()
-      require("core.utils").close_other_tabs_and_buffers()
-    end,
-    desc = "Close other tab",
-  },
+  { "<leader>we", "<cmd>bd!<cr>", desc = "Close  Buffer Tab" },
   { "<leader>wj", "<C-w>t<C-w>H", desc = "Swap Vertically" },
   { "<leader>wk", "<C-w>t<C-w>K", desc = "Swap Horizontally" },
   { "<leader>wv", "<cmd>vs<cr>", desc = "Vertical Split" },
@@ -106,7 +100,6 @@ wk.add {
   { "<leader>wu", "<cmd>res +5<cr>", desc = "(+) Heighten" },
   { "<leader>wd", "<cmd>res -5<cr>", desc = "(-) Shorten" },
   { "<leader>wr", "<cmd>vertical res +5<cr>", desc = "(+) Widen" },
-  { "<leader>ws", "<cmd>Vt<cr>", desc = "Tabs 2 Split" },
   { "<leader>wl", "<cmd>vertical res -5<cr>", desc = "(-) Narrow" },
   {
     "<leader>wq",
@@ -115,8 +108,8 @@ wk.add {
     end,
     desc = "Close Unnamed Buffers",
   },
-
-  { "<leader>f", "<cmd>Telescope find_files<cr>", desc = "Find files" },
+  { "<localleader>w", "<cmd>Vt<cr>", noremap = true, desc = "Tabs 2 Split" },
+  { "<leader>f", "<cmd>Telescope find_files<cr>", noremap = true, desc = "Find files" },
   -- Git
   { "<leader>g", group = "Git" },
 
@@ -372,10 +365,10 @@ map("n", "<c-k>", "<c-w>k")
 map("n", "<c-l>", "<c-w>l") -- "<c-w>w" cycle nav
 
 -- split resize
-map("n", "<localleader>wu", "<cmd>res +5<CR>", opts)
-map("n", "<localleader>wd", "<cmd>res -5<CR>", opts)
-map("n", "<localleader>wu", "<cmd>vertical res +5<CR>", opts)
-map("n", "<localleader>wd", "<cmd>vertical res -5<CR>", opts)
+-- map("n", "<localleader>wu", "<cmd>res +5<CR>", opts)
+-- map("n", "<localleader>wd", "<cmd>res -5<CR>", opts)
+-- map("n", "<localleader>wu", "<cmd>vertical res +5<CR>", opts)
+-- map("n", "<localleader>wd", "<cmd>vertical res -5<CR>", opts)
 
 -- working dir
 map("n", "<localleader>rd", "<CMD>lcd %:h<CR>")
@@ -425,7 +418,7 @@ map("n", "<localleader>cf", "<CMD>colorscheme dayfox<CR>", { desc = "co dayfox" 
 -- PLUGIN KEYBINDING
 ---------------------------------------------
 -- nvim-tree
-map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle NvimTree" })
+map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { noremap = true, desc = "Toggle NvimTree" })
 
 -- zen mode
 map("n", "<localleader>z", require("zen-mode").toggle)

@@ -33,10 +33,15 @@ function utils.close_other_tabs_and_buffers()
   end
 end
 
--- utils untuk membuka tab sebelah kanan menjadi vertical split tanpa menutup tabnya
-function utils.merge_next_tab_vsplit()
+-- utils untuk membuka tab sebelah kanan (atau kiri jika di tab terakhir) menjadi vertical split
+function utils.merge_adjacent_tab_vsplit()
   local current_tab = vim.api.nvim_get_current_tabpage()
   local tabs = vim.api.nvim_list_tabpages()
+
+  if #tabs < 2 then
+    vim.notify("Hanya ada 1 tab yang terbuka.", vim.log.levels.WARN)
+    return
+  end
 
   local current_idx
   for i, t in ipairs(tabs) do
@@ -46,22 +51,32 @@ function utils.merge_next_tab_vsplit()
     end
   end
 
-  if current_idx and tabs[current_idx + 1] then
-    local next_tab = tabs[current_idx + 1]
-    local next_win = vim.api.nvim_tabpage_get_win(next_tab)
-    local next_buf = vim.api.nvim_win_get_buf(next_win)
+  local target_tab
+  local split_cmd
+
+  if tabs[current_idx - 1] then
+    -- Prioritaskan tab di sebelah kiri -> buka split di sisi kiri
+    target_tab = tabs[current_idx - 1]
+    split_cmd = "leftabove vsplit"
+  elseif tabs[current_idx + 1] then
+    -- Fallback jika berada di Tab 1 -> buka split di sisi kanan
+    target_tab = tabs[current_idx + 1]
+    split_cmd = "rightbelow vsplit"
+  end
+
+  if target_tab then
+    local target_win = vim.api.nvim_tabpage_get_win(target_tab)
+    local target_buf = vim.api.nvim_win_get_buf(target_win)
 
     local orig_win = vim.api.nvim_get_current_win()
-    vim.cmd "vsplit"
-    vim.api.nvim_win_set_buf(0, next_buf)
+    vim.cmd(split_cmd)
+    vim.api.nvim_win_set_buf(0, target_buf)
     vim.api.nvim_set_current_win(orig_win)
-  else
-    vim.notify("Tidak ada tab di sebelah kanan.", vim.log.levels.WARN)
   end
 end
 
-vim.api.nvim_create_user_command("Vt", utils.merge_next_tab_vsplit, {
-  desc = "Buka tab sebelah kanan sebagai vertical split tanpa menutupnya",
+vim.api.nvim_create_user_command("Vt", utils.merge_adjacent_tab_vsplit, {
+  desc = "Buka tab sebelah kiri/kanan sebagai vertical split sesuai posisinya",
 })
 
 -- utils untuk menutup buffer No Name / tanpa file selain buffer aktif

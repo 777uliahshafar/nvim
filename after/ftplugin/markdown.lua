@@ -37,12 +37,18 @@ vim.api.nvim_buf_set_keymap(0, "n", "<leader>kc", "<plug>MarkdownPreview<CR>", {
 
 -- obsidian
 
+vim.api.nvim_buf_set_keymap(
+  0,
+  "n",
+  "<localleader>g",
+  "<CMD>ObsidianNewFromTemplate<CR>",
+  { desc = "New From Template (OBS)", noremap = false }
+)
+vim.api.nvim_buf_set_keymap(0, "n", "<localleader>t", "<CMD>ObsidianTags<CR>", { desc = "Tags (OBS)", noremap = false })
 vim.api.nvim_buf_set_keymap(0, "n", "<leader>mk", "<CMD>ObsidianSearch<CR>", { noremap = false })
 vim.api.nvim_buf_set_keymap(0, "n", "<leader>mf", "<CMD>ObsidianQuickSwitch<CR>", { noremap = false })
-vim.api.nvim_buf_set_keymap(0, "n", "<leader>mn", "<CMD>ObsidianNewFromTemplate<CR>", { noremap = false })
 vim.api.nvim_buf_set_keymap(0, "n", "<leader>ml", "<CMD>ObsidianBacklinks<CR>", { noremap = false })
-vim.api.nvim_buf_set_keymap(0, "n", "<localleader>l", "<CMD>ObsidianLinks<CR>", { noremap = false })
-vim.api.nvim_buf_set_keymap(0, "n", "<localleader>m", "<CMD>ObsidianTags<CR>", { noremap = false })
+-- vim.api.nvim_buf_set_keymap(0, "n", "<localleader>l", "<CMD>ObsidianLinks<CR>", { noremap = false })
 vim.api.nvim_buf_set_keymap(0, "n", "<leader>me", "<CMD>ObsidianTemplate<CR>", { noremap = false })
 vim.api.nvim_buf_set_keymap(0, "n", "<leader>mv", "<CMD>ObsidianPasteImg<CR>", { noremap = false })
 vim.api.nvim_buf_set_keymap(0, "v", "<leader>ma", "<CMD>ObsidianLinkNew<CR>", { noremap = false })
