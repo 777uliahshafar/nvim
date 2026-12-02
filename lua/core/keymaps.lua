@@ -421,8 +421,8 @@ map("n", "<localleader>cf", "<CMD>colorscheme dayfox<CR>", { desc = "co dayfox" 
 map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { noremap = true, desc = "Toggle NvimTree" })
 
 -- zen mode
-map("n", "<localleader>z", require("zen-mode").toggle)
-map("n", "<leader>z", "<CMD>Limelight!!<CR>", opts)
+map("n", "<leader>z", require("zen-mode").toggle)
+map("n", "<localleader>z", "<CMD>Limelight!!<CR>", opts)
 -- map("n", "<localleader>z", require("twilight").toggle, opts)
 
 -- luasnip

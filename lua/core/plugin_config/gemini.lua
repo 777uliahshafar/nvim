@@ -398,7 +398,7 @@ require("gemini").setup {
         get_prompt = function(_, bufnr)
           return build_two_sentence_prompt(
             bufnr,
-            "Connect the two sentences above so they form a cohesive, natural, and logically flowing paragraph. Improve the transition between ideas while preserving the original meaning, tone, and important information.",
+            "Revise the two sentences above so they form a cohesive, natural, and logically flowing paragraph. Decide whether they work best merged into a single sentence or kept as two separate sentences with a smoother transition—keep them separate if merging would make the sentence overly long, clunky, or combine distinct ideas. Preserve the original meaning, tone, and important information.",
             "ONLY the revised text. Do not provide explanations, comments, or quotation marks."
           )
         end,
