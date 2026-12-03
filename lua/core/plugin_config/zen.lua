@@ -1,21 +1,29 @@
 require("zen-mode").setup {
   window = {
-    backdrop = 1,
-    -- width = 0.95, -- 95\% dari lebar editor
-    width = 59,
+    backdrop = 0.90,
+    width = 0.75, -- 95\% dari lebar editor
+    -- width = ,
+    height = 40,
     options = {
-      signcolumn = "yes",
+      signcolumn = "no",
       number = false,
       foldcolumn = "0",
       scrolloff = 999,
       list = false,
       -- cursorline = false,
       conceallevel = 3,
+      list = true,
     },
   },
   plugins = {
     twilight = { enabled = true },
   },
+  on_open = function(win)
+    vim.cmd "Limelight"
+  end,
+  on_close = function()
+    vim.cmd "Limelight!"
+  end,
 }
 
 local g = vim.g

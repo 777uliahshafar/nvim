@@ -422,7 +422,7 @@ map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { noremap = true, desc = "Toggl
 
 -- zen mode
 map("n", "<leader>z", require("zen-mode").toggle)
-map("n", "<localleader>z", "<CMD>Limelight!!<CR>", opts)
+map("n", "zz", "<CMD>Limelight!!<CR>", opts)
 -- map("n", "<localleader>z", require("twilight").toggle, opts)
 
 -- luasnip
