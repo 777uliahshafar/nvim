@@ -116,13 +116,13 @@ end, {
 vim.keymap.set("n", "<localleader>a", function()
   harpoon:list():add()
 end, {
-  desc = "harpoon add file",
+  desc = "Add file (harpoon)",
 })
 
 vim.keymap.set("n", "<localleader>x", function()
   harpoon:list():remove()
 end, {
-  desc = "harpoon delete mark",
+  desc = "Remove mark (harpoon)",
 })
 
 -- =========================================================
@@ -132,5 +132,5 @@ end, {
 vim.keymap.set("n", "<localleader>s", function()
   harpoon.ui:toggle_quick_menu(harpoon:list())
 end, {
-  desc = "Harpoon menu",
+  desc = "Menu (Harpoon)",
 })

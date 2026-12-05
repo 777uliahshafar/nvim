@@ -51,11 +51,21 @@ function utils.merge_adjacent_tab_vsplit()
   if target_tab then
     local target_win = vim.api.nvim_tabpage_get_win(target_tab)
     local target_buf = vim.api.nvim_win_get_buf(target_win)
+    local target_cursor = vim.api.nvim_win_get_cursor(target_win)
 
     local orig_win = vim.api.nvim_get_current_win()
+    local orig_cursor = vim.api.nvim_win_get_cursor(orig_win)
+
     vim.cmd(split_cmd)
-    vim.api.nvim_win_set_buf(0, target_buf)
+    local new_win = vim.api.nvim_get_current_win()
+    vim.api.nvim_win_set_buf(new_win, target_buf)
+
+    -- Pulihkan posisi kursor di buffer yang baru di-split (dari tab sebelah)
+    pcall(vim.api.nvim_win_set_cursor, new_win, target_cursor)
+
+    -- Kembalikan focus dan posisi kursor ke window asal
     vim.api.nvim_set_current_win(orig_win)
+    pcall(vim.api.nvim_win_set_cursor, orig_win, orig_cursor)
   end
 end
 
