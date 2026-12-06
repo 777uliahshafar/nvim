@@ -5,7 +5,7 @@ require("zen-mode").setup {
     width = 72,
     height = 40,
     options = {
-      signcolumn = "no",
+      signcolumn = "yes",
       number = false,
       foldcolumn = "0",
       scrolloff = 999,
