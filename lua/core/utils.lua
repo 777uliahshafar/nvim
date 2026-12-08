@@ -18,7 +18,12 @@ function utils.map(mode, lhs, rhs, opts)
 end
 
 -- utils untuk membuka tab sebelah kanan (atau kiri jika di tab terakhir) menjadi vertical split
-function utils.merge_adjacent_tab_vsplit()
+-- utils untuk membuka tab sebelah kanan (atau kiri jika di tab terakhir)
+-- menjadi vertical split jika layar cukup lebar, atau horizontal split jika terminal sempit
+function utils.merge_adjacent_tab_vsplit(min_columns)
+  local threshold = min_columns or 110 -- Sesuaikan batas lebar kolom terminal (misal 100-120)
+  local is_narrow = vim.o.columns < threshold
+
   local current_tab = vim.api.nvim_get_current_tabpage()
   local tabs = vim.api.nvim_list_tabpages()
 
@@ -39,13 +44,13 @@ function utils.merge_adjacent_tab_vsplit()
   local split_cmd
 
   if tabs[current_idx - 1] then
-    -- Prioritaskan tab di sebelah kiri -> buka split di sisi kiri
+    -- Prioritaskan tab di sebelah kiri
     target_tab = tabs[current_idx - 1]
-    split_cmd = "leftabove vsplit"
+    split_cmd = is_narrow and "aboveleft split" or "leftabove vsplit"
   elseif tabs[current_idx + 1] then
-    -- Fallback jika berada di Tab 1 -> buka split di sisi kanan
+    -- Fallback jika berada di Tab 1
     target_tab = tabs[current_idx + 1]
-    split_cmd = "rightbelow vsplit"
+    split_cmd = is_narrow and "belowright split" or "rightbelow vsplit"
   end
 
   if target_tab then
@@ -69,8 +74,12 @@ function utils.merge_adjacent_tab_vsplit()
   end
 end
 
-vim.api.nvim_create_user_command("Vt", utils.merge_adjacent_tab_vsplit, {
-  desc = "Buka tab sebelah kiri/kanan sebagai vertical split sesuai posisinya",
+vim.api.nvim_create_user_command("Vt", function(opts)
+  local threshold = tonumber(opts.args)
+  utils.merge_adjacent_tab_vsplit(threshold)
+end, {
+  nargs = "?",
+  desc = "Buka tab sebelah kiri/kanan sebagai vertical/horizontal split sesuai lebar terminal",
 })
 
 function utils.clean_workspace()

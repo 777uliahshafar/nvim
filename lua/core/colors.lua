@@ -11,7 +11,7 @@ create_cmd("ToggleBackground", function()
 end, {})
 
 require("gruvbox").setup {
-  contrast = "hard", -- can be "hard", "soft" or empty string
+  contrast = "soft", -- can be "hard", "soft" or empty string
   overrides = {
     FlashMatch = { fg = "#00dfff", bold = true },
     FlashLabel = { fg = "#2b8db3", bold = true },
