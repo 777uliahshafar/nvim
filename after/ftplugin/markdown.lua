@@ -44,19 +44,19 @@ vim.api.nvim_buf_set_keymap(
   "<CMD>ObsidianNewFromTemplate<CR>",
   { desc = "New From Template (OBS)", noremap = false }
 )
-vim.api.nvim_buf_set_keymap(0, "n", "<localleader>t", "<CMD>ObsidianTags<CR>", { desc = "Tags (OBS)", noremap = false })
-vim.api.nvim_buf_set_keymap(0, "n", "<leader>mk", "<CMD>ObsidianSearch<CR>", { noremap = false })
-vim.api.nvim_buf_set_keymap(0, "n", "<leader>mf", "<CMD>ObsidianQuickSwitch<CR>", { noremap = false })
-vim.api.nvim_buf_set_keymap(0, "n", "<leader>ml", "<CMD>ObsidianBacklinks<CR>", { noremap = false })
--- vim.api.nvim_buf_set_keymap(0, "n", "<localleader>l", "<CMD>ObsidianLinks<CR>", { noremap = false })
-vim.api.nvim_buf_set_keymap(0, "n", "<leader>me", "<CMD>ObsidianTemplate<CR>", { noremap = false })
-vim.api.nvim_buf_set_keymap(0, "n", "<leader>mv", "<CMD>ObsidianPasteImg<CR>", { noremap = false })
-vim.api.nvim_buf_set_keymap(0, "v", "<leader>ma", "<CMD>ObsidianLinkNew<CR>", { noremap = false })
+-- vim.api.nvim_buf_set_keymap(0, "n", "<localleader>t", "<CMD>ObsidianTags<CR>", { desc = "Tags (OBS)", noremap = false })
+vim.api.nvim_buf_set_keymap(0, "n", "<localleader>s", "<CMD>ObsidianSearch<CR>", { noremap = false })
+vim.api.nvim_buf_set_keymap(0, "n", "<localleader>q", "<CMD>ObsidianQuickSwitch<CR>", { noremap = false })
+vim.api.nvim_buf_set_keymap(0, "n", "<localleader>b", "<CMD>ObsidianBacklinks<CR>", { noremap = false })
+vim.api.nvim_buf_set_keymap(0, "n", "<localleader>l", "<CMD>ObsidianLinks<CR>", { noremap = false })
+vim.api.nvim_buf_set_keymap(0, "n", "<localleader>m", "<CMD>ObsidianTemplate<CR>", { noremap = false })
+-- vim.api.nvim_buf_set_keymap(0, "n", "<leader>mv", "<CMD>ObsidianPasteImg<CR>", { noremap = false })
+-- vim.api.nvim_buf_set_keymap(0, "v", "<leader>ma", "<CMD>ObsidianLinkNew<CR>", { noremap = false })
 vim.keymap.set("x", "<leader>me", ":ObsidianExtractNote<cr>")
 
 -- vim markdown
 vim.api.nvim_buf_set_keymap(0, "n", "<localleader>j", "<CMD>ObsidianTOC<CR>", { noremap = false })
-vim.api.nvim_buf_set_keymap(0, "n", "<leader>mt", "<CMD>InsertToc 3<CR>", { noremap = false })
+-- vim.api.nvim_buf_set_keymap(0, "n", "<leader>mt", "<CMD>InsertToc 3<CR>", { noremap = false })
 
 vim.api.nvim_exec(
   [[
