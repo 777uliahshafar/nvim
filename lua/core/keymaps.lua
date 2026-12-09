@@ -38,7 +38,6 @@ end
 wk.add {
   -- { "<leader>a", group = "AlphaIndex" },
   -- { "<leader>ai", "<cmd>Alpha<cr>", desc = "Alphaindex" },
-  { "<leader>c", group = "Editing" },
   { "<leader>ci", "<cmd>setlocal spell! spelllang=id<cr>", desc = "bahasa spell" },
   { "<leader>ce", "<cmd>setlocal spell! spelllang=en_us<cr>", desc = "english spell" },
   {
@@ -46,7 +45,8 @@ wk.add {
     function()
       return pantran.motion_translate() .. "_"
     end,
-    opts,
+    noremap = true,
+    silent = true,
     expr = true,
     desc = "translate para",
   },
@@ -127,7 +127,6 @@ wk.add {
   { "<leader>gl", "<cmd>Gclog<cr>", desc = "Log" },
   { "<leader>gb", "<cmd>Git branch<cr>", desc = "Branches" },
   -- { "<localleader>gg", "<cmd>G<cr>", desc = "Git" },
-  { "<leader>gp", "<cmd>Git push<cr>", desc = "Git push" },
   { "<leader>k", group = "Latex" },
   { "<localleader>l", group = "Latex+" },
   { "<leader>m", group = "MarkdownObs" },
@@ -469,8 +468,6 @@ function! s:ZoomToggle() abort
 endfunction
 command! ZoomToggle call s:ZoomToggle()
 ]]
-
-local map = vim.keymap.set
 
 map("n", "gz", "<CMD>ZoomToggle<cr>")
 
