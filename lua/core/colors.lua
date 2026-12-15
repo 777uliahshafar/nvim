@@ -100,5 +100,5 @@ require("catppuccin").setup {
 
 -- require("github-theme").setup { groups = groups }
 
-vim.cmd.colorscheme "dayfox"
--- vim.o.background = "light"
+vim.cmd.colorscheme "gruvbox"
+vim.o.background = "light"

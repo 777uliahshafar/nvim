@@ -45,14 +45,50 @@ vim.api.nvim_buf_set_keymap(
   { desc = "New From Template (OBS)", noremap = false }
 )
 -- vim.api.nvim_buf_set_keymap(0, "n", "<localleader>t", "<CMD>ObsidianTags<CR>", { desc = "Tags (OBS)", noremap = false })
-vim.api.nvim_buf_set_keymap(0, "n", "<localleader>s", "<CMD>ObsidianSearch<CR>", { noremap = true })
-vim.api.nvim_buf_set_keymap(0, "n", "<localleader>q", "<CMD>ObsidianQuickSwitch<CR>", { noremap = true })
-vim.api.nvim_buf_set_keymap(0, "n", "<localleader>b", "<CMD>ObsidianBacklinks<CR>", { noremap = true })
-vim.api.nvim_buf_set_keymap(0, "n", "<localleader>l", "<CMD>ObsidianLinks<CR>", { noremap = true })
-vim.api.nvim_buf_set_keymap(0, "n", "<localleader>m", "<CMD>ObsidianTemplate<CR>", { noremap = true })
--- vim.api.nvim_buf_set_keymap(0, "n", "<leader>mv", "<CMD>ObsidianPasteImg<CR>", { noremap = false })
+vim.api.nvim_buf_set_keymap(
+  0,
+  "n",
+  "<localleader>s",
+  "<CMD>ObsidianSearch<CR>",
+  { desc = "Find Word (OBS)", noremap = true }
+)
+vim.api.nvim_buf_set_keymap(
+  0,
+  "n",
+  "<localleader>q",
+  "<CMD>ObsidianQuickSwitch<CR>",
+  { desc = "Find File (OBS)", noremap = true }
+)
+vim.api.nvim_buf_set_keymap(
+  0,
+  "n",
+  "<localleader>b",
+  "<CMD>ObsidianBacklinks<CR>",
+  { desc = "Inbound (OBS)", noremap = true }
+)
+vim.api.nvim_buf_set_keymap(
+  0,
+  "n",
+  "<localleader>l",
+  "<CMD>ObsidianLinks<CR>",
+  { desc = "Outbound (OBS)", noremap = true }
+)
+vim.api.nvim_buf_set_keymap(
+  0,
+  "n",
+  "<localleader>m",
+  "<CMD>ObsidianTemplate<CR>",
+  { desc = "Templ (OBS)", noremap = true }
+)
+vim.api.nvim_buf_set_keymap(
+  0,
+  "n",
+  "<localleader>v",
+  "<CMD>ObsidianPasteImg<CR>",
+  { desc = "Img (OBS)", noremap = false }
+)
 -- vim.api.nvim_buf_set_keymap(0, "v", "<leader>ma", "<CMD>ObsidianLinkNew<CR>", { noremap = false })
-vim.keymap.set("x", "<leader>me", ":ObsidianExtractNote<cr>")
+-- vim.keymap.set("x", "<leader>me", ":ObsidianExtractNote<cr>")
 
 -- vim markdown
 vim.api.nvim_buf_set_keymap(0, "n", "<localleader>j", "<CMD>ObsidianTOC<CR>", { noremap = false })
