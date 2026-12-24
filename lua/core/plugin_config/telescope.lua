@@ -40,8 +40,8 @@ telescope.setup {
 
         ["<C-c>"] = actions.close,
 
-        ["<Tab>"] = actions.move_selection_next,
-        ["<S-Tab>"] = actions.move_selection_previous,
+        ["<S-Tab>"] = actions.move_selection_next,
+        ["<Tab>"] = actions.move_selection_previous,
 
         ["<CR>"] = actions.select_default,
         ["<C-x>"] = actions.select_horizontal,

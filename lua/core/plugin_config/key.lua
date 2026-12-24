@@ -5,4 +5,5 @@ require("which-key").setup {
     { "<leader>", mode = { "n", "v" } },
     { "<localleader>", mode = { "n" } },
   },
+  delay = 0, -- atau 50ms agar tetap nyaman
 }
