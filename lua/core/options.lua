@@ -118,7 +118,7 @@ opt.formatoptions:append "o" -- Auto-insert list marker after 'o' or 'O' in Norm
 
 -- Fungsi untuk menyesuaikan cmdheight berdasarkan lebar terminal
 local function adjust_cmdheight()
-  local min_width = 80 -- Ubah angka ini sesuai batas "sempit" yang Anda mau
+  local min_width = 70 -- Ubah angka ini sesuai batas "sempit" yang Anda mau
   if o.columns < min_width then
     opt.cmdheight = 2
   else
