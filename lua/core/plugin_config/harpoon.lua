@@ -78,8 +78,42 @@ harpoon:setup {
       end
     end,
 
-    -- Jangan gunakan BufLeave bawaan Harpoon
-    autocmds = {},
+    -- Simpan posisi kursor buffer yang ditinggalkan ke list Harpoon
+    BufLeave = function(evt, list)
+      local buf = evt.buf
+      if not buf or not vim.api.nvim_buf_is_valid(buf) then
+        return
+      end
+
+      local name = vim.api.nvim_buf_get_name(buf)
+      if name == "" then
+        return
+      end
+
+      local function norm(p)
+        p = vim.fn.fnamemodify(p, ":p"):gsub("\\", "/")
+        if vim.fn.has "win32" == 1 then
+          p = p:lower()
+        end
+        return p
+      end
+
+      local target = norm(name)
+      local win = vim.fn.bufwinid(buf)
+      if win == -1 then
+        return
+      end
+
+      local pos = vim.api.nvim_win_get_cursor(win)
+      for _, item in ipairs(list.items) do
+        if item and item.value and norm(item.value) == target then
+          item.context = item.context or {}
+          item.context.row = pos[1]
+          item.context.col = pos[2]
+          break
+        end
+      end
+    end,
   },
 } -- end setup harpoon
 
