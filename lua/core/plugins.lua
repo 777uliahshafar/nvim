@@ -120,6 +120,7 @@ local plugins = {
   {
     "folke/zen-mode.nvim",
   },
+  -- "arnamak/stay-centered.nvim",
   "junegunn/limelight.vim", -- dim twilight alternative
   -- Tim Pope Plugins --
   "tpope/vim-fugitive",

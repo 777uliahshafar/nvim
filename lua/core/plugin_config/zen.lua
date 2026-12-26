@@ -12,7 +12,7 @@ require("zen-mode").setup {
       list = false,
       -- cursorline = false,
       conceallevel = 3,
-      list = true,
+      -- list = true,
     },
   },
   plugins = {

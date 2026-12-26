@@ -115,3 +115,18 @@ opt.fillchars = {
 opt.mouse = "a" --helps cluade scrolling the respon with mousewheel
 
 opt.formatoptions:append "o" -- Auto-insert list marker after 'o' or 'O' in Normal mode
+
+-- Fungsi untuk menyesuaikan cmdheight berdasarkan lebar terminal
+local function adjust_cmdheight()
+  local min_width = 80 -- Ubah angka ini sesuai batas "sempit" yang Anda mau
+  if o.columns < min_width then
+    opt.cmdheight = 2
+  else
+    opt.cmdheight = 1
+  end
+end
+
+-- Jalankan saat Neovim baru dibuka dan setiap kali ukuran jendela berubah
+vim.api.nvim_create_autocmd({ "VimEnter", "VimResized" }, {
+  callback = adjust_cmdheight,
+})
